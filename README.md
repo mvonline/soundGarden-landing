@@ -1,0 +1,44 @@
+# Sound Garden Landing Page (GitHub Pages)
+
+The static landing page presents 53 offline games across eight worlds in 11 languages. All games are open for the first seven days. One game per world stays free, including My Little Garden in the Studio.
+
+The app has six original background themes. Music pauses during listening and singing games. Families can mute music and sound effects independently. The landing page demonstrates the flower piano and meadow without requesting microphone access or using analytics.
+
+The [watercolor design guide](../.agents/skills/sound-garden-watercolor/SKILL.md) covers the art and sound direction. The hero uses `assets/sky-garden.webp`. Keep both cats on the right half of the source image so the phone crop shows both faces. Desktop RTL mirrors only the artwork. The eight site-specific WAVs use a short pitch sweep over a steady musical note. App samples are independent.
+
+## 1. Enable GitHub Pages (one-time setup)
+
+1. Push this repository (including `.github/workflows/pages.yml` and `landing/`) to GitHub on branch `main`.
+2. Open your repository on GitHub → **Settings** → **Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. GitHub Actions will automatically publish `landing/` when a push to `main` changes `landing/**` or the Pages workflow (or trigger it manually under **Actions → Deploy Sound Garden Landing Page → Run workflow**).
+
+Your hosted legal URLs for App Store Connect & Google Play Console will then be live at:
+- `https://<your-github-username>.github.io/<repo-name>/privacy.html`
+- `https://<your-github-username>.github.io/<repo-name>/terms.html`
+
+## 2. Add App Store & Google Play Links Later
+
+Open `landing/index.html` and fill in `STORE_LINKS` in the inline script near the bottom:
+
+```js
+const STORE_LINKS = {
+  appStore: 'https://apps.apple.com/app/idYOUR_APP_ID',
+  googlePlay: 'https://play.google.com/store/apps/details?id=one.vafa.sound_garden',
+};
+```
+
+While empty (`''`), both buttons cleanly display **Coming soon** in all 11 languages without dead links.
+
+## 3. Edit and preview
+
+Open `landing/index.html` locally. Use the language menu or append `?lang=fa` to override the saved language. Supported codes are `en`, `sv`, `es`, `de`, `fr`, `it`, `tr`, `ja`, `zh`, `fa` and `ar`. Persian and Arabic use right-to-left layouts. Piano notes stay in ascending order from left to right.
+
+- Edit translations in `languages.js` and the game catalog in `worlds.js`. Keep English fallback text in `index.html` in sync.
+- Edit styling in `garden.css` and interactions in `garden.js`. The meadow preview runs for nine seconds on request.
+
+## 4. Check the flower piano
+
+Move the mouse across the flowers. Each key should bounce once and play its local WAV sample, stopping the previous note. Leave and re-enter a key to replay it. If the browser blocks audio on a fresh visit, click a flower once to enable sound.
+
+On touchscreens, tap a flower. With a keyboard, use Tab and Enter or Space. Check that the flower responds even when muted and gives a smaller pulse with reduced motion enabled.
